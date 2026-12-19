@@ -177,34 +177,56 @@ nav{
   text-align: center;
   margin: 2%;
 }
+html, body { overflow-x: hidden; max-width: 100%; }
+
 @media (max-width: 600px) {
 
-  /* Slider photos (p1, p2, p5) */
-  .animetion { height: 220px; }
-  .animetions img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;   /* photo fills the box, no stretching */
-  }
+  nav { height: auto; padding: 10px; }
+  .title h1 { font-size: 22px; }
 
-  /* Product cards: one per row, photo fills the card */
-  .card-group { gap: 20px; padding: 10px; }
+  /* Slider */
+  .animetion { height: 220px; width: 100%; }
+  .animetions img { height: 100%; object-fit: cover; }
+
+  /* ២កាតក្នុងមួយជួរ */
+  .card-group { gap: 12px; padding: 10px; }
   .card {
-    width: 90%;
-    max-width: 320px;
-    height: 420px;
-  }
-  .card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: calc(50% - 6px);
+    height: 260px;
+    border-radius: 14px;
   }
 
-  /* Phones have no hover, so always show the text and button */
+  /* ទូរស័ព្ទគ្មាន hover ដូច្នេះបង្ហាញប៊ូតុងជានិច្ច */
   .card .layer { opacity: 1; }
-  .card .info  { bottom: 0; opacity: 1; }
+  .card .info  { bottom: 0; opacity: 1; padding: 10px; }
+  .info h1 { font-size: 16px; }
+  .info p  { display: none; }
+  .info .button { padding: 6px 12px; font-size: 14px; }
 
-  /* Stop the blur and zoom effects on phones */
-  .card-group:hover > .card:not(:hover) { filter: none; }
+  /* បិទ effect ពង្រីក/ព្រាល */
   .card:hover, .card:hover img, .card:hover .layer { transform: none; }
+  .card-group:hover > .card:not(:hover) { filter: none; }
+
+  .shop { font-size: 13px; padding: 12px 20px; }
+}
+@media (max-width: 600px) {
+
+  /* Menu ឲ្យនៅមួយជួរ */
+  nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    padding: 8px 10px;
+  }
+  .Logo { gap: 8px; }
+  .logo { height: 36px; width: 36px; object-fit: cover; }
+  .Logo h2 { font-size: 14px; margin: 0; }
+  .test { display: flex; gap: 8px; white-space: nowrap; }
+  .test a { padding: 4px; font-size: 13px; }
+
+  /* Slider បង្ហាញរូបពេញ មិនកាត់ */
+  .animetion { height: auto; }
+  .animetions img {
+    height: auto;
+    object-fit: contain;
+  }
 }
