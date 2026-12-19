@@ -1,10 +1,4 @@
-@media (max-width: 600px) {
-  nav { flex-direction: column; height: auto; gap: 10px; }
-  .animetion { height: 250px; }
-  .card { width: 100%; max-width: 320px; }
-  .shop { font-size: 13px; padding: 12px 20px; }
-  .footer h2 { font-size: 16px; }
-}
+
 body{
     background-color: rgb(200, 200, 184);
     margin: 0px;
@@ -92,35 +86,6 @@ nav{
 }
 
 
-table{
-    border: 2px solid;
-    width: auto;
-    height: 30px;
-    padding: 70% 10%;
-}
-.col-p1{
-    width: 10%;
-    text-align: center;
-     mix-blend-mode: multiply;
-}
-.col-p2{
-    width: 10%;
-    text-align: center;
-}
-.col-p3{
-width: 10%;
-text-align: center;
-}
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  td {
-    border: 2px solid #000;
-    height: 55px;
-    padding: 10px;
-  }
 .button{
   padding: 10px 20px;
   color: rgb(243, 236, 236);
@@ -211,4 +176,35 @@ text-align: center;
   justify-content: center;
   text-align: center;
   margin: 2%;
+}
+@media (max-width: 600px) {
+
+  /* Slider photos (p1, p2, p5) */
+  .animetion { height: 220px; }
+  .animetions img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* photo fills the box, no stretching */
+  }
+
+  /* Product cards: one per row, photo fills the card */
+  .card-group { gap: 20px; padding: 10px; }
+  .card {
+    width: 90%;
+    max-width: 320px;
+    height: 420px;
+  }
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Phones have no hover, so always show the text and button */
+  .card .layer { opacity: 1; }
+  .card .info  { bottom: 0; opacity: 1; }
+
+  /* Stop the blur and zoom effects on phones */
+  .card-group:hover > .card:not(:hover) { filter: none; }
+  .card:hover, .card:hover img, .card:hover .layer { transform: none; }
 }
