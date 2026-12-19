@@ -1,3 +1,10 @@
+@media (max-width: 600px) {
+  nav { flex-direction: column; height: auto; gap: 10px; }
+  .animetion { height: 250px; }
+  .card { width: 100%; max-width: 320px; }
+  .shop { font-size: 13px; padding: 12px 20px; }
+  .footer h2 { font-size: 16px; }
+}
 body{
     background-color: rgb(200, 200, 184);
     margin: 0px;
